@@ -28,9 +28,9 @@ This repository publishes **binaries, tools and documentation only**. Download t
 | `vrnserver.example.yaml` | server configuration template |
 | `SHA256SUMS` | checksums |
 
-Supported monitor in this release: **Philips IntelliVue** (MIB/RS-232, 115200 8N1).
-Pre-release 0.5.6-dev9r adds **Fresenius Kabi Link+** (Agilia syringe pumps, type `Link+`, RS-232
-port, 115200 8N1) and **GE Corometrics** (type `Coro`, 9600 8N1); see the CHANGELOG.
+Supported devices (0.6.0+): **Philips IntelliVue** (MIB/RS-232, 115200 8N1), **Fresenius Kabi Link+**
+(Agilia syringe pumps, type `Link+`, RS-232 port, 115200 8N1), and **GE Corometrics** (type `Coro`,
+9600 8N1); see the CHANGELOG.
 
 ### C6 board (ESP32-C6, firmware 0.5.3+)
 

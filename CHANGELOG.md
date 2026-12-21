@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0 — 2026-12-21
+
+VRN firmware 0.6.0 (Vitalnode C5, C6 board, VRN2 S3) — **pure ESP-IDF v5.5.5** firmware (Arduino-ESP32 and `TFT_eSPI` removed) combined with the new **Link+** and **Coro** device drivers. Verified across 65+ live hospital beds before release. 100 % compatible with existing 0.5.x NVS settings, partition tables, and signed OTA updates/rollback.
+
+New device types (set the bed's device **type** on VitalServer, port = VRN MAC):
+- **`Link+`** — Fresenius Kabi Link+ rack (up to 8 Agilia syringe pumps) on the Link+ RS-232 port (115200 8N1). Tracks match Vital Recorder's Link+ (`PUMP1..8_*`, patient info). Only active tracks are created.
+- **`Coro`** — GE Corometrics fetal monitor (9600 8N1): `FETAL_HR` (`HR1`, `HR2`), `UACT`, `FMOV`, `MARK`, maternal `SPO2`, `PR`, and `NIBP`.
+
+Pure ESP-IDF v5.5.5 memory & image improvements (vs. 0.5.5 Arduino-ESP32):
+- **C6 (no PSRAM):** app image 988 KB (-292 KB, 51 % of 1.9 MB OTA slot); ~+90–110 KB more free internal RAM.
+- **S3 / VRN2 (no PSRAM):** app image 916 KB (-279 KB); native lightweight SPI GC9A01 display driver replaces `TFT_eSPI`; ~+70–125 KB more free internal RAM (eliminating sub-1 KB min-heap pressure on busy units).
+- **C5 (8 MB PSRAM):** app image 1,047 KB (-297 KB); ~+30–100 KB more free internal RAM; task stacks sized safely for ROM `tdefl`.
+- **TLS & networking:** mbedTLS client-only with dynamic/asymmetric buffers (16 KB in / 4 KB out), IPv4-only STA stack, Wi-Fi/lwIP/FreeRTOS hot paths placed in flash, and periodic 2.4 GHz Wi-Fi AP scan when idle.
+- **WebSocket:** half-written frames now close and reconnect cleanly instead of leaving a broken stream.
+
+VRN server: 0.6.0 (Rust, unchanged, attached).
+
+Images: `-full.bin` for first install over USB (erases settings), `-app.bin` (+ `.sig`) for `vrn_tool.py flash --app` or signed OTA (`ota.version: "VRNIV 0.6.0"`).
+
 ## 0.5.6-dev9r-idf — 2026-12-21 (pre-release)
 
 **Pre-release.** Pure ESP-IDF v5.5.5 port of VRN firmware 0.5.6-dev9r (Vitalnode C5, C6 board, VRN2 S3) — Arduino-ESP32 and `TFT_eSPI` removed, with direct `sdkconfig` tuning for lower RAM and flash usage. All drivers (`Intellivue`, `Coro`, `Link+`), NVS settings, partition tables, and signed OTA rollback are 100 % compatible with existing 0.5.x installations.
