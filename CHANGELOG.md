@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.6-dev9r — 2026-12-21 (pre-release)
+
+**Pre-release.** VRN firmware 0.5.6-dev9r (Vitalnode C5, C6 board, VRN2 S3). Not yet tested against a real Link+ or Corometrics in this exact build: use it on a test bed first.
+
+New device types (set the bed's device **type** on VitalServer as below, port = the VRN's MAC as before):
+- **`Link+`** — Fresenius Kabi Link+ rack with up to 8 Agilia syringe pumps, on the Link+ **RS-232 port** (3-pin circular connector, Fresenius RS-232 cable), 115200 8N1, no flow control, no options. Tracks as Vital Recorder's Link+: PUMP1..8_DRUG, _RATE, _RATE_UNIT, _VOL, _PRES, _CONC, _CONC_UNIT, _REMAIN, _MODE, _CP, _CE, _CT, _CT_UNIT and the patient (AGE, SEX, WEIGHT, HEIGHT); pump n = rack slot n. A track appears once it has data. The VRN opens the session, sends a NOP every 30 s and reopens after 60 s of silence. The parser is a port of Vital Recorder's and gives identical records on VR's replay tests (24 synthetic captures, 200 corrupted ones).
+  - Wiring: the VRN's RS-232 cable is straight for a PC (DTE) port. If the VRN status shows `rx` 0 with the rack on, the Tx/Rx lines need crossing (null-modem adapter).
+  - The Link+ USB port is not supported: these boards have no USB host.
+  - Recording: with CUT_FILE on, a bed whose only device is a Link+ never starts a file (no HR or SpO2), as in Vital Recorder. Put the Link+ in the same bed as the monitor, or turn CUT_FILE off for that bed.
+- **`Coro`** — GE Corometrics fetal monitor, 9600 8N1: FETAL_HR (HR1, HR2), UACT, FMOV, MARK and the mother's SpO2, PR and NIBP.
+
+Other changes since 0.5.5:
+- Only the configured driver is created; the others cost flash only.
+- S3/C6: about 40 KB more free RAM (IntelliVue parameter names read from flash).
+- Wi-Fi access-point scan for bed placement, at boot and every 30 min without a patient (2.4 GHz only), sent to the server. VRN server 0.6.0 ignores it.
+- WebSocket: a message that fails half-way now closes the link instead of leaving a broken stream.
+
+VRN server: unchanged (0.6.0, attached again). It passes the device type through, so `Link+` and `Coro` work with it.
+
+Images: `-full.bin` for a first install over USB (erases settings), `-app.bin` (+ `.sig`) for `vrn_tool.py flash --app` or over-the-air updates (`ota.version: "VRNIV 0.5.6-dev9r"`).
+
 ## 0.5.5 — 2026-11-26
 
 VRN firmware 0.5.5 (Vitalnode C5, C6 board, VRN2 S3)
