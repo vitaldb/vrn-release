@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.7.0 — 2026-12-24
+
+VRN firmware 0.7.0 (Vitalnode C5, C6 board, VRN2 S3) — **unified Rust `vrdev` device drivers on ESP32-C5 and ESP32-C6** (linked as a `#![no_std]` + `alloc` RISC-V static library into pure ESP-IDF v5.5.5), sharing the exact same single-source driver codebase as Vital Recorder and Linux VRN.
+
+Highlights:
+- **ESP32-C5 (78 device types, 100 % Rust `vrdev`):** Full Vital Recorder medical device driver catalog (excluding Demo, USB-only, and BLE-only drivers) — Philips `Intellivue`/`VueLink`, GE `Solar8000`/`Dashx000`/`Dash2500`/`Bx50`/`B1x5M`/`Canvas`/`Coro`/`Datex-Ohmeda`, Dräger `Medibus`/`Primus`/`Fabius`/`MedibusX`/`Infinity`, Fresenius `Link+`/`Agilia`/`Orchestra`, Nihon Kohden `BSM`/`PVM`/`NealTime`/`EGA`/`ORF`/`ADT`, Mindray, BBraun `SpaceCom`/`HL7`, Hamilton, Maquet `Flow-i`/`Servo-i`/`Servo-u`, Edwards `Hemosphere`/`Vigilance`/`EV1000`/`ClearSight`/`Vigileo`, Masimo `Root`/`Radical7`, Medtronic `BIS`/`A2000`/`VISTA`/`Invos`, `PulsioFlex`, `CardioQ`, `LiDCO`, `TOFScan`, `Tofcuff`, `TwitchView`, `ANIMonitor`, `Conox`, `Sentec SDM`, `FMS`, `Daiwha`, `Pion`, `SNUADC`, and more. App image: 1,589 KB / 3,264 KB (48.7 %).
+- **ESP32-C6 (50 device types, 100 % Rust `vrdev`):** Core RS-232 medical device suite (`Intellivue`/`VueLink`, `Coro`, `Link+`/`Agilia`/`Orchestra`, `Medibus`/`Primus`/`Fabius`/`MedibusX`, `Datex-Ohmeda`, `Bx50`/`B1x5M`/`Canvas`, `Solar8000`/`Dashx000`/`Dash2500`, `BSM`/`PVM`, `Hamilton`, `Flow-i`/`Servo-i`/`Servo-u`, `BIS`/`A2000`/`VISTA`, `Invos`, `Root`/`Radical7`, `Hemosphere`/`Vigilance`/`EV1000`/`ClearSight`/`Vigileo`, `PulsioFlex`, `CardioQ`, `LiDCO`, `TOFScan`/`Tofcuff`/`TwitchView`, `ANIMonitor`/`ANIMonitor2`, `Conox`, `FMS`, `Daiwha`, `SpaceCom`, `Pion`, `SDM`, `SNUADC`/`SNUADCM`). App image: 1,344 KB / 1,920 KB (70.0 %).
+- **ESP32-S3 / VRN2 (C++ `Intellivue`-only):** Lean C++ IntelliVue firmware (908 KB / 3,264 KB, 27.8 %).
+- **Lazy track creation (`StaticTrk`):** Static track catalogs live in Flash (`.rodata`) and materialize only on the first received record — cutting live internal RAM usage by an additional +37–47 KB on C5/C6 vs. 0.6.0.
+- **Full Vital waveform format support:** All 8 Vital waveform storage formats (`FMT_FLOAT`..`FMT_DWORD`), dynamic `trk_update`, `monval`-based patient-connected detection, and uniform serial link telemetry.
+
+VRN server: 0.6.0 (Rust, unchanged, attached).
+
+Images: `-full.bin` for first install over USB (erases settings), `-app.bin` (+ `.sig`) for `vrn_tool.py flash --app` or signed OTA (`ota.version: "VRNIV 0.7.0"`).
+
+## 0.7.0 — 2026-12-24
+
+VRN firmware 0.7.0 (Vitalnode C5, C6 board, VRN2 S3) — **unified Rust  device drivers on ESP32-C5 and ESP32-C6** (linked as a  +  RISC-V static library into pure ESP-IDF v5.5.5), sharing the exact same single-source driver codebase as Vital Recorder and Linux VRN.
+
+Highlights:
+- **ESP32-C5 (78 device types, 100 % Rust ):** Full Vital Recorder medical device driver catalog (excluding Demo, USB-only, and BLE-only drivers) — Philips /, GE ///////, Dräger ////, Fresenius //, Nihon Kohden /////, Mindray, BBraun /, Hamilton, Maquet //, Edwards ////, Masimo /, Medtronic ///, , , , , , , , , , , , , , and more. App image: 1,589 KB / 3,264 KB (48.7 %).
+- **ESP32-C6 (50 device types, 100 % Rust ):** Core RS-232 medical device suite (/, , //, ///, , //, //, /, , //, //, , /, ////, , , , //, /, , , , , , , /). App image: 1,344 KB / 1,920 KB (70.0 %).
+- **ESP32-S3 / VRN2 (C++ -only):** Lean C++ IntelliVue firmware (908 KB / 3,264 KB, 27.8 %).
+- **Lazy track creation ():** Static track catalogs live in Flash () and materialize only on the first received record — cutting live internal RAM usage by an additional +37–47 KB on C5/C6 vs. 0.6.0.
+- **Full Vital waveform format support:** All 8 Vital waveform storage formats (..), dynamic , -based patient-connected detection, and uniform serial link telemetry.
+
+VRN server: 0.6.0 (Rust, unchanged, attached).
+
+Images:  for first install over USB (erases settings),  (+ ) for  or signed OTA ().
+
 ## 0.6.0 — 2026-12-21
 
 VRN firmware 0.6.0 (Vitalnode C5, C6 board, VRN2 S3) — **pure ESP-IDF v5.5.5** firmware (Arduino-ESP32 and `TFT_eSPI` removed) combined with the new **Link+** and **Coro** device drivers. Verified across 65+ live hospital beds before release. 100 % compatible with existing 0.5.x NVS settings, partition tables, and signed OTA updates/rollback.
